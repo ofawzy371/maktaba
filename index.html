@@ -191,6 +191,54 @@ footer .gold{color:var(--gold-600)}
   body{background:#fff;font-size:12pt}
   .chapter{box-shadow:none;border:0;padding:0}
 }
+/* ---------- books tab ---------- */
+.bkhero{background:linear-gradient(150deg,#0f3d2e,#14523c 55%,#0d3327);color:#f3f7f1;border-radius:18px;padding:22px 24px;margin:18px 0 8px;box-shadow:0 10px 26px rgba(12,52,38,.18)}
+.bkhero h2{margin:0 0 6px;font-size:1.35em}
+.bkhero p{margin:0;opacity:.9;font-size:.95em;line-height:1.7}
+.bkbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:14px 0}
+.bkbar input{flex:1;min-width:200px;padding:10px 14px;border-radius:12px;border:1px solid #d9d3bd;background:#fffdf6;font-family:inherit;font-size:.95em}
+.chip{padding:7px 14px;border-radius:999px;border:1px solid #d9d3bd;background:#fffdf6;cursor:pointer;font-family:inherit;font-size:.88em}
+.chip.on{background:#0f3d2e;color:#fff;border-color:#0f3d2e}
+.bkgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px;margin:10px 0 30px}
+.bkcard{background:#fffdf6;border:1px solid #e6dfc9;border-radius:14px;padding:16px;cursor:pointer;transition:.15s;display:flex;flex-direction:column;gap:6px}
+.bkcard:hover{transform:translateY(-2px);box-shadow:0 8px 18px rgba(15,61,46,.1);border-color:#c9b26a}
+.bkcard h4{margin:0;font-size:1.02em;line-height:1.5}
+.bkcard .au{color:#6b6a5c;font-size:.86em}
+.bkcard .mt{color:#8a8770;font-size:.78em;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.bkcard .dl{color:#0f6b46;font-weight:700}
+.bklang{font-size:.72em;padding:2px 8px;border-radius:999px;background:#eef4ec;color:#0f3d2e}
+.bklang.en{background:#eef1f6;color:#26364f}
+/* reader */
+.bkread{max-width:820px;margin:14px auto 40px;background:#fffdf6;border:1px solid #e6dfc9;border-radius:16px;padding:0 0 18px;box-shadow:0 8px 24px rgba(15,61,46,.07)}
+.bkhead{position:sticky;top:0;z-index:5;background:#0f3d2e;color:#f3f7f1;border-radius:16px 16px 0 0;padding:10px 14px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.bkhead .t{flex:1;min-width:120px;font-weight:700;font-size:.95em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bkhead button{background:rgba(255,255,255,.12);color:#fff;border:0;border-radius:9px;padding:6px 10px;font-family:inherit;font-size:.82em;cursor:pointer}
+.bkhead button:hover{background:rgba(255,255,255,.22)}
+.bkhead .pg{font-size:.8em;opacity:.85}
+.bkbody{padding:18px 26px;font-size:1.02em;line-height:1.95}
+.bkbody h3{margin:0 0 12px;color:#0f3d2e;font-size:1.1em}
+.bkbody p{margin:0 0 12px;text-align:justify}
+.bkbody.ltr{direction:ltr;text-align:left;font-family:Georgia,"Times New Roman",serif}
+.bkfoot{display:flex;gap:10px;justify-content:space-between;padding:6px 20px 0}
+.bkfoot button{flex:1;padding:10px;border-radius:11px;border:1px solid #d9d3bd;background:#fff;font-family:inherit;cursor:pointer}
+.bkfoot button:disabled{opacity:.4;cursor:default}
+.bkfoot .nx{background:#0f3d2e;color:#fff;border-color:#0f3d2e}
+body.bkdark{background:#12161a}
+body.bkdark .bkread{background:#161c21;border-color:#26323a;color:#e7e4d9}
+body.bkdark .bkbody h3{color:#e8c96a}
+body.bkdark .bkfoot button{background:#1c242b;color:#e7e4d9;border-color:#2c3841}
+body.bkdark .bkfoot .nx{background:#1f6b4d;border-color:#1f6b4d}
+body.bkdark .bkcard,body.bkdark .bkbar input{background:#161c21;color:#e7e4d9;border-color:#26323a}
+.bktoc{max-height:60vh;overflow:auto}
+.bktoc div{padding:9px 12px;border-bottom:1px solid #eee5cc;cursor:pointer;font-size:.92em;display:flex;justify-content:space-between;gap:10px}
+.bktoc div:hover{background:#f6f1de}
+.bktoc .n{color:#8a8770;font-size:.85em}
+.bkres{padding:10px 12px;border-bottom:1px solid #eee5cc;cursor:pointer}
+.bkres b{display:block;font-size:.85em;color:#0f6b46;margin-bottom:3px}
+.bkres span{font-size:.9em;line-height:1.6}
+.bkres em{background:#fbe9a8;font-style:normal}
+@media(max-width:640px){.bkbody{padding:14px 16px;font-size:1.05em}.bkhead .t{font-size:.88em}}
+
 </style>
 </head>
 <body data-lang="ar">
@@ -204,6 +252,7 @@ footer .gold{color:var(--gold-600)}
       </div>
     </div>
     <div class="top-actions">
+      <button class="tbtn" id="booksBtn" onclick="location.hash='#/books'">كتب</button>
       <button class="tbtn" id="langBtn">English</button>
       <button class="tbtn" id="searchBtn">بحث</button>
       <button class="tbtn" id="fsBtn">حجم الخط +</button>
@@ -337,6 +386,7 @@ function setLang(l){
   document.getElementById('logo').textContent = l === 'ar' ? 'أ.ف' : 'OF';
   document.title = l === 'ar' ? 'المكتبة الشاملة — أسامة فوزي' : 'The Complete Human Sciences Library — Osama Fawzy';
   document.getElementById('searchBtn').textContent = l === 'ar' ? 'بحث' : 'Search';
+  var _bb = document.getElementById('booksBtn'); if (_bb) _bb.textContent = l === 'ar' ? 'كتب' : 'Books';
   document.getElementById('fsBtn').textContent = l === 'ar' ? 'حجم الخط +' : 'Text +';
   document.getElementById('searchInput').placeholder = l === 'ar' ? 'ابحث في المكتبة…' : 'Search the library…';
   document.getElementById('rateLabel').textContent = l === 'ar' ? 'السرعة' : 'Speed';
@@ -351,6 +401,9 @@ function setLang(l){
 
 function render(){
   const h = location.hash || '#/';
+  if (h.startsWith('#/books')) { renderBooks(); return; }
+  let mb = h.match(/^#\/book\/(.+)$/);
+  if (mb) { renderBookReader(decodeURIComponent(mb[1])); return; }
   let m = h.match(/^#\/b\/(.+)$/);
   if (m) return renderBook(decodeURIComponent(m[1]));
   m = h.match(/^#\/s\/([^\/]+)(?:\/(books))?$/);
@@ -417,6 +470,14 @@ function renderHome(){
       </div>
     </section>
     ${cont}
+    <div class="bkhero">
+      <h2>${S.lang==='ar'?'كتب كاملة تتقرأ هنا':'Full books, read here'}</h2>
+      <p>${S.lang==='ar'?'نصوص كاملة من الملك العام فقط — من ويكي مصدر العربي ومشروع جوتنبرج. بتتقرا صفحة صفحة، بفهرس وبحث في نص الكتاب، وتحفظ مكانك، وتتحمّل على جهازك للقراءة بدون نت.':'Complete public-domain texts from Arabic Wikisource and Project Gutenberg. Read page by page with contents, in-book search, saved position, and offline download.'}</p>
+      <div class="bkbar" style="margin:12px 0 0">
+        <button class="tbtn solid" style="padding:10px 20px" onclick="location.hash='#/books'">${S.lang==='ar'?'افتح الكتب':'Open books'}</button>
+        <button class="chip" onclick="bkOpenSearchAll()">${S.lang==='ar'?'ابحث في كل الكتب':'Search every book'}</button>
+      </div>
+    </div>
     <div class="sec-head"><h2>${S.lang==='ar'?'الأقسام':'Sections'}</h2><div class="rule"></div></div>
     <div class="grid">${cards}</div>`;
   const inp = document.getElementById('homeSearch');
@@ -738,6 +799,307 @@ document.addEventListener('keydown', e => {
   if (e.key === '/' && document.activeElement.tagName !== 'INPUT'){ e.preventDefault(); openSearch(''); }
   if (e.key === 'Escape') closeSearch();
 });
+
+window.BK_CATALOG = {"books":[{"id":"ar-bukhala","lang":"ar","title":"البخلاء","author":"الجاحظ","year":"٢٥٥هـ / ٨٦٩م","cat":"أدب","src":"https://ar.wikisource.org/wiki/البخلاء","lic":"ملك عام — النص من ويكي مصدر العربي (CC BY-SA 4.0 للنص المُنسَّق)","licurl":"https://ar.wikisource.org/wiki/ويكي_مصدر:حقوق_النسخ","pages":85,"chars":232901,"words":44837,"bytes":427105},{"id":"ar-bayan","lang":"ar","title":"البيان والتبيين","author":"الجاحظ","year":"٢٥٥هـ / ٨٦٩م","cat":"أدب","src":"https://ar.wikisource.org/wiki/البيان_والتبيين","lic":"ملك عام — النص من ويكي مصدر العربي (CC BY-SA 4.0 للنص المُنسَّق)","licurl":"https://ar.wikisource.org/wiki/ويكي_مصدر:حقوق_النسخ","pages":213,"chars":804397,"words":157400,"bytes":1458215},{"id":"ar-kalila","lang":"ar","title":"كليلة ودمنة","author":"عبد الله بن المقفع","year":"١٤٢هـ / ٧٥٩م","cat":"أدب وحكمة","src":"https://ar.wikisource.org/wiki/كليلة_ودمنة","lic":"ملك عام — النص من ويكي مصدر العربي (CC BY-SA 4.0 للنص المُنسَّق)","licurl":"https://ar.wikisource.org/wiki/ويكي_مصدر:حقوق_النسخ","pages":77,"chars":161117,"words":30594,"bytes":294856},{"id":"ar-hayy","lang":"ar","title":"حي بن يقظان","author":"ابن طفيل","year":"٥٨١هـ / ١١٨٥م","cat":"فلسفة","src":"https://ar.wikisource.org/wiki/حي_بن_يقظان","lic":"ملك عام — النص من ويكي مصدر العربي (CC BY-SA 4.0 للنص المُنسَّق)","licurl":"https://ar.wikisource.org/wiki/ويكي_مصدر:حقوق_النسخ","pages":38,"chars":97217,"words":18301,"bytes":176908},{"id":"ar-fasl","lang":"ar","title":"فصل المقال","author":"ابن رشد","year":"٥٩٥هـ / ١١٩٨م","cat":"فلسفة","src":"https://ar.wikisource.org/wiki/فصل_المقال_فيما_بين_الحكمة_والشريعة_من_الاتصال","lic":"ملك عام — النص من ويكي مصدر العربي (CC BY-SA 4.0 للنص المُنسَّق)","licurl":"https://ar.wikisource.org/wiki/ويكي_مصدر:حقوق_النسخ","pages":26,"chars":38953,"words":7248,"bytes":72455},{"id":"en-frankenstein","lang":"en","title":"Frankenstein; Or, The Modern Prometheus","author":"Mary Wollstonecraft Shelley","year":"1818","cat":"literature","src":"https://www.gutenberg.org/ebooks/84","lic":"Public domain in the US — Project Gutenberg eBook #84","licurl":"https://www.gutenberg.org/policy/license.html","pages":159,"chars":417614,"words":74919,"bytes":427184},{"id":"en-walden","lang":"en","title":"Walden","author":"Henry David Thoreau","year":"1854","cat":"literature","src":"https://www.gutenberg.org/ebooks/205","lic":"Public domain in the US — Project Gutenberg eBook #205","licurl":"https://www.gutenberg.org/policy/license.html","pages":248,"chars":631378,"words":115685,"bytes":645299},{"id":"en-hume","lang":"en","title":"An Enquiry Concerning Human Understanding","author":"David Hume","year":"1748","cat":"philosophy","src":"https://www.gutenberg.org/ebooks/9662","lic":"Public domain in the US — Project Gutenberg eBook #9662","licurl":"https://www.gutenberg.org/policy/license.html","pages":136,"chars":340631,"words":57643,"bytes":347027},{"id":"en-beyond-good-evil","lang":"en","title":"Beyond Good and Evil","author":"Friedrich Nietzsche","year":"1886","cat":"philosophy","src":"https://www.gutenberg.org/ebooks/4363","lic":"Public domain in the US — Project Gutenberg eBook #4363","licurl":"https://www.gutenberg.org/policy/license.html","pages":129,"chars":379733,"words":62413,"bytes":389716},{"id":"en-discourse","lang":"en","title":"Discourse on the Method","author":"René Descartes","year":"1637","cat":"philosophy","src":"https://www.gutenberg.org/ebooks/59","lic":"Public domain in the US — Project Gutenberg eBook #59","licurl":"https://www.gutenberg.org/policy/license.html","pages":45,"chars":127156,"words":22823,"bytes":128911},{"id":"en-meditations","lang":"en","title":"Meditations","author":"Marcus Aurelius","year":"180","cat":"philosophy","src":"https://www.gutenberg.org/ebooks/2680","lic":"Public domain in the US — Project Gutenberg eBook #2680","licurl":"https://www.gutenberg.org/policy/license.html","pages":136,"chars":366258,"words":66489,"bytes":373881},{"id":"en-prince","lang":"en","title":"The Prince","author":"Niccolò Machiavelli","year":"1532","cat":"political theory","src":"https://www.gutenberg.org/ebooks/1232","lic":"Public domain in the US — Project Gutenberg eBook #1232","licurl":"https://www.gutenberg.org/policy/license.html","pages":101,"chars":252508,"words":44946,"bytes":257679},{"id":"en-civilization","lang":"en","title":"Civilization and Its Discontents","author":"Sigmund Freud","year":"1930","cat":"psychoanalysis","src":"https://www.gutenberg.org/ebooks/78221","lic":"Public domain in the US — Project Gutenberg eBook #78221","licurl":"https://www.gutenberg.org/policy/license.html","pages":78,"chars":183065,"words":30997,"bytes":187148},{"id":"en-ego-id","lang":"en","title":"The Ego and the Id","author":"Sigmund Freud","year":"1923","cat":"psychoanalysis","src":"https://www.gutenberg.org/ebooks/79682","lic":"Public domain in the US — Project Gutenberg eBook #79682","licurl":"https://www.gutenberg.org/policy/license.html","pages":38,"chars":104457,"words":17589,"bytes":106458}],"count":14};
+/* diagnostics */
+window.addEventListener('error', function (e) {
+  var v = document.getElementById('view');
+  if (v) v.innerHTML = '<pre style="padding:20px;white-space:pre-wrap;direction:ltr">ERR ' + (e.message || '') + ' @ ' + (e.filename || '') + ':' + (e.lineno || '') + '</pre>';
+});
+window.addEventListener('unhandledrejection', function (e) {
+  var v = document.getElementById('view');
+  if (v) v.innerHTML = '<pre style="padding:20px;white-space:pre-wrap;direction:ltr">REJ ' + ((e.reason && (e.reason.message || e.reason)) || '') + '</pre>';
+});
+/* ================= كتب كاملة — reader ================= */
+const BKS = { cat: null, catErr: null, book: null, id: null, page: 0, filter: 'all', q: '', results: null, gres: null, busy: '' };
+const BK_LS = { pos: 'lib_bpos', dark: 'lib_bdark', fs: 'lib_bfs' };
+
+function bkNum(n) { return S.lang === 'ar' ? fmtNum(n) : String(n); }
+function bkEsc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c])); }
+function bkPos() { try { return JSON.parse(localStorage.getItem(BK_LS.pos) || '{}'); } catch (e) { return {}; } }
+function bkSetPos(id, p) { const m = bkPos(); m[id] = p; localStorage.setItem(BK_LS.pos, JSON.stringify(m)); }
+function bkDark() { return localStorage.getItem(BK_LS.dark) === '1'; }
+function bkFs() { return parseFloat(localStorage.getItem(BK_LS.fs) || '1'); }
+
+/* ---- tiny IndexedDB cache ---- */
+function bkTimeout(p, ms, fb) { return Promise.race([p, new Promise(r => setTimeout(() => r(fb), ms))]); }
+
+function bkDb() {
+  return new Promise((res, rej) => {
+    const r = indexedDB.open('maktaba_books', 1);
+    r.onupgradeneeded = () => { if (!r.result.objectStoreNames.contains('b')) r.result.createObjectStore('b'); };
+    r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error);
+  });
+}
+async function bkCacheGet(id) {
+  try {
+    const db = await bkDb();
+    return await new Promise((res) => {
+      const tx = db.transaction('b', 'readonly').objectStore('b').get(id);
+      tx.onsuccess = () => res(tx.result || null); tx.onerror = () => res(null);
+    });
+  } catch (e) { return null; }
+}
+async function bkCachePut(id, obj) {
+  try {
+    const db = await bkDb();
+    return await new Promise((res) => {
+      const tx = db.transaction('b', 'readwrite'); tx.objectStore('b').put(obj, id);
+      tx.oncomplete = () => res(true); tx.onerror = () => res(false);
+    });
+  } catch (e) { return false; }
+}
+async function bkCachedIds() {
+  try {
+    const db = await bkDb();
+    return await new Promise((res) => {
+      const rq = db.transaction('b', 'readonly').objectStore('b').getAllKeys();
+      rq.onsuccess = () => res(rq.result || []); rq.onerror = () => res([]);
+    });
+  } catch (e) { return []; }
+}
+
+async function bkLoadCat() {
+  if (BKS.cat) return BKS.cat;
+  if (window.BK_CATALOG && window.BK_CATALOG.books) { BKS.cat = window.BK_CATALOG; return BKS.cat; }
+  try {
+    const r = await fetch('books/catalog.json', { cache: 'force-cache' });
+    if (!r.ok) throw new Error('HTTP ' + r.status);
+    BKS.cat = await r.json();
+    BKS.catErr = null;
+  } catch (e) {
+    BKS.catErr = String(e.message || e);
+  }
+  return BKS.cat;
+}
+
+async function bkLoadBook(id) {
+  const c = await bkTimeout(bkCacheGet(id), 2000, null);
+  if (c && c.sections) return c;
+  const r = await fetch('books/' + id + '.json');
+  if (!r.ok) throw new Error('HTTP ' + r.status);
+  const b = await r.json();
+  bkCachePut(id, b);
+  return b;
+}
+
+/* ---- catalog ---- */
+async function renderBooks() {
+  const L = S.lang;
+  const view = document.getElementById('view');
+  view.innerHTML = '<div class="bkread" style="padding:22px">' + (L === 'ar' ? 'بحمّل الكتب…' : 'Loading books…') + '</div>';
+  const cat = await bkLoadCat();
+  if (!cat) {
+    view.innerHTML = `<div class="crumbs"><a href="#/">${L === 'ar' ? 'الرئيسية' : 'Home'}</a> <span>›</span> <span>${L === 'ar' ? 'كتب' : 'Books'}</span></div>
+      <div class="bkread" style="padding:24px"><h3>${L === 'ar' ? 'مش قادر أحمّل كتالوج الكتب' : 'Could not load the book catalog'}</h3>
+      <p>${L === 'ar' ? 'الكتب ملفات منفصلة جانب الصفحة. لو فتحت الملف من الجهاز مباشرة (file://) المتصفح بيمنع التحميل. افتح المكتبة من اللينك المنشور، أو شغّل مجلد محليًا.' : 'Books are separate files next to the page. Opening the file directly (file://) blocks loading; use the published URL or a local server.'}</p>
+      <p style="opacity:.7;font-size:.85em">${bkEsc(BKS.catErr || '')}</p></div>`;
+    return;
+  }
+  const cached = await bkTimeout(bkCachedIds(), 2500, []);
+  const isCached = id => cached.indexOf(id) !== -1;
+  const q = BKS.q.trim().toLowerCase();
+  let list = cat.books.filter(b => {
+    if (BKS.filter !== 'all' && b.lang !== BKS.filter) return false;
+    if (!q) return true;
+    return (b.title + ' ' + b.author + ' ' + b.cat).toLowerCase().indexOf(q) !== -1;
+  });
+  const chips = [['all', L === 'ar' ? 'الكل' : 'All'], ['ar', L === 'ar' ? 'عربي' : 'Arabic'], ['en', L === 'ar' ? 'إنجليزي' : 'English']]
+    .map(([k, t]) => `<button class="chip ${BKS.filter === k ? 'on' : ''}" onclick="bkFilter('${k}')">${t}</button>`).join('');
+  const cards = list.map(b => `
+    <div class="bkcard" onclick="location.hash='#/book/${b.id}'">
+      <div class="mt"><span class="bklang ${b.lang}">${b.lang === 'ar' ? 'عربي' : 'EN'}</span><span>${bkEsc(b.cat)}</span>${isCached(b.id) ? `<span class="dl">${L === 'ar' ? '✓ محمّل' : '✓ offline'}</span>` : ''}</div>
+      <h4>${bkEsc(b.title)}</h4>
+      <div class="au">${bkEsc(b.author)} · ${bkEsc(b.year)}</div>
+      <div class="mt">${bkNum(b.pages)} ${L === 'ar' ? 'صفحة' : 'pages'} · ${bkNum(Math.round(b.words / 1000))}k ${L === 'ar' ? 'كلمة' : 'words'} · ${(b.bytes / 1048576).toFixed(1)}MB</div>
+    </div>`).join('');
+  const total = cat.books.length;
+  const doneN = cat.books.filter(b => isCached(b.id)).length;
+  view.innerHTML = `
+    <div class="crumbs"><a href="#/">${L === 'ar' ? 'الرئيسية' : 'Home'}</a> <span>›</span> <span>${L === 'ar' ? 'كتب كاملة' : 'Full books'}</span></div>
+    <div class="bkhero">
+      <h2>${L === 'ar' ? 'كتب كاملة تتقرأ هنا' : 'Full books, read here'}</h2>
+      <p>${L === 'ar'
+        ? 'نصوص كاملة من الملك العام فقط: ويكي مصدر العربي ومشروع جوتنبرج. بتتقرأ صفحة صفحة، وتحفظ مكانك، وتدوّر في نص الكتاب، وتتحمّل على جهازك للقراءة بدون نت.'
+        : 'Complete public-domain texts only, from Arabic Wikisource and Project Gutenberg. Read page by page, resume where you stopped, search inside a book, and download for offline reading.'}</p>
+    </div>
+    <div class="bkbar">
+      <input id="bkq" placeholder="${L === 'ar' ? 'ابحث بالعنوان أو المؤلف…' : 'Search by title or author…'}" value="${bkEsc(BKS.q)}">
+      ${chips}
+      <button class="chip" onclick="bkDownloadAll()">${L === 'ar' ? `حمّل الكل (${bkNum(doneN)}/${bkNum(total)})` : `Download all (${bkNum(doneN)}/${bkNum(total)})`}</button>
+    </div>
+    ${BKS.busy ? `<div class="hint" style="margin:0 0 10px">${bkEsc(BKS.busy)}</div>` : ''}
+    <div class="bkgrid">${cards || `<div class="hint">${L === 'ar' ? 'مفيش نتيجة' : 'No results'}</div>`}</div>
+    <div class="sources" style="margin-bottom:30px">
+      <h3>${L === 'ar' ? 'المصادر والترخيص' : 'Sources and licence'}</h3>
+      <ul>
+        <li>${L === 'ar' ? 'ويكي مصدر العربي — نصوص في الملك العام، والموقع يعمل بترخيص CC BY-SA' : 'Arabic Wikisource — public-domain texts, site under CC BY-SA'} — <a href="https://ar.wikisource.org/wiki/ويكي_مصدر:حقوق_النسخ" target="_blank" rel="noopener">${L === 'ar' ? 'صفحة الحقوق' : 'rights page'}</a></li>
+        <li>${L === 'ar' ? 'مشروع جوتنبرج — كتب في الملك العام بالولايات المتحدة' : 'Project Gutenberg — public domain in the US'} — <a href="https://www.gutenberg.org/policy/license.html" target="_blank" rel="noopener">${L === 'ar' ? 'صفحة الترخيص' : 'licence page'}</a></li>
+      </ul>
+      <div class="note">${L === 'ar' ? 'مفيش هنا أي كتاب لسه بحقوق. الكتب المحفوظة الحقوق مكانها قسم الملخصات.' : 'No copyrighted book is included here; copyrighted works stay in the summaries section.'}</div>
+    </div>`;
+  const inp = document.getElementById('bkq');
+  if (inp) {
+    inp.addEventListener('input', e => { BKS.q = e.target.value; clearTimeout(window.__bkT); window.__bkT = setTimeout(() => { renderBooks(); document.getElementById('bkq').focus(); }, 260); });
+  }
+}
+
+function bkFilter(k) { BKS.filter = k; renderBooks(); }
+
+async function bkDownloadAll() {
+  const cat = await bkLoadCat(); if (!cat) return;
+  const cached = await bkTimeout(bkCachedIds(), 2500, []);
+  const todo = cat.books.filter(b => cached.indexOf(b.id) === -1);
+  for (let i = 0; i < todo.length; i++) {
+    BKS.busy = (S.lang === 'ar' ? 'بحمّل ' : 'Downloading ') + (i + 1) + '/' + todo.length + ' — ' + todo[i].title;
+    renderBooks();
+    try { const b = await bkLoadBook(todo[i].id); await bkCachePut(todo[i].id, b); } catch (e) { }
+  }
+  BKS.busy = S.lang === 'ar' ? 'خلص التحميل — الكتب بتتقرأ بدون نت.' : 'Done — books now read offline.';
+  renderBooks();
+}
+
+/* ---- reader ---- */
+async function renderBookReader(id) {
+  const L = S.lang;
+  const view = document.getElementById('view');
+  if (BKS.id !== id) {
+    view.innerHTML = `<div class="bkread" style="padding:24px">${L === 'ar' ? 'بحمّل الكتاب…' : 'Loading book…'}</div>`;
+    try { BKS.book = await bkLoadBook(id); BKS.id = id; BKS.page = bkPos()[id] || 0; BKS.results = null; }
+    catch (e) {
+      view.innerHTML = `<div class="bkread" style="padding:24px"><h3>${L === 'ar' ? 'مش قادر أفتح الكتاب' : 'Could not open the book'}</h3><p>${bkEsc(e.message || '')}</p><p><a href="#/books">${L === 'ar' ? 'رجوع للكتب' : 'Back to books'}</a></p></div>`;
+      return;
+    }
+  }
+  const b = BKS.book, n = b.sections.length;
+  BKS.page = Math.max(0, Math.min(n - 1, BKS.page));
+  const p = b.sections[BKS.page];
+  const rtl = b.lang === 'ar';
+  const fs = bkFs();
+  const dark = bkDark();
+  document.body.classList.toggle('bkdark', dark);
+  const paras = p.paras.map(x => `<p>${bkEsc(x)}</p>`).join('');
+  view.innerHTML = `
+    <div class="bkread">
+      <div class="bkhead">
+        <button onclick="location.hash='#/books'">‹ ${L === 'ar' ? 'الكتب' : 'Books'}</button>
+        <div class="t">${bkEsc(b.title)}</div>
+        <span class="pg" dir="ltr" style="unicode-bidi:isolate">${bkNum(BKS.page + 1)} / ${bkNum(n)}</span>
+        <button onclick="bkToc()">${L === 'ar' ? 'فهرس' : 'Contents'}</button>
+        <button onclick="bkFind()">${L === 'ar' ? 'بحث' : 'Search'}</button>
+        <button onclick="bkFont(0.1)">A+</button>
+        <button onclick="bkFont(-0.1)">A−</button>
+        <button onclick="bkToggleDark()">${dark ? '☀' : '☾'}</button>
+      </div>
+      <div class="bkbody ${rtl ? '' : 'ltr'}" id="bkbody" style="font-size:${(1.02 * fs).toFixed(2)}em">
+        ${p.title ? `<h3>${bkEsc(p.title)}</h3>` : ''}${paras}
+      </div>
+      <div class="bkfoot">
+        <button class="pv" ${BKS.page === 0 ? 'disabled' : ''} onclick="bkGo(${BKS.page - 1})">‹ ${L === 'ar' ? 'السابق' : 'Previous'}</button>
+        <button class="nx" ${BKS.page >= n - 1 ? 'disabled' : ''} onclick="bkGo(${BKS.page + 1})">${L === 'ar' ? 'التالي' : 'Next'} ›</button>
+      </div>
+    </div>
+    <div class="hint" style="text-align:center;margin-bottom:26px">${L === 'ar' ? 'مكانك محفوظ تلقائيًا · ' : 'Your place is saved · '}${bkEsc(b.author)}</div>`;
+  bkSetPos(id, BKS.page);
+  window.scrollTo(0, 0);
+}
+
+function bkGo(p) { BKS.page = p; renderBookReader(BKS.id); }
+function bkFont(d) { const f = Math.min(1.8, Math.max(0.8, bkFs() + d)); localStorage.setItem(BK_LS.fs, f.toFixed(2)); renderBookReader(BKS.id); }
+function bkToggleDark() { localStorage.setItem(BK_LS.dark, bkDark() ? '0' : '1'); renderBookReader(BKS.id); }
+
+function bkToc() {
+  const L = S.lang, b = BKS.book;
+  const rows = b.sections.map((s, i) => `<div onclick="bkPick(${i})"><span>${bkEsc(s.title || (L === 'ar' ? 'صفحة' : 'Page'))}</span><span class="n">${fmtNum(i + 1)}</span></div>`).join('');
+  bkSheet(L === 'ar' ? 'الفهرس' : 'Contents', `<div class="bktoc">${rows}</div>`);
+}
+function bkPick(i) { bkCloseSheet(); bkGo(i); }
+
+function bkFind() {
+  const L = S.lang;
+  bkSheet(L === 'ar' ? 'بحث في الكتاب' : 'Search in this book',
+    `<div class="bkbar" style="margin:0 0 8px"><input id="bkfq" placeholder="${L === 'ar' ? 'كلمة أو عبارة…' : 'word or phrase…'}"><button class="chip on" onclick="bkRunFind()">${L === 'ar' ? 'ابحث' : 'Find'}</button></div><div id="bkfr" class="bktoc"></div>`);
+  const i = document.getElementById('bkfq');
+  i.focus();
+  i.addEventListener('keydown', e => { if (e.key === 'Enter') bkRunFind(); });
+}
+
+function bkRunFind() {
+  const q = (document.getElementById('bkfq').value || '').trim();
+  const L = S.lang, box = document.getElementById('bkfr');
+  if (q.length < 2) { box.innerHTML = `<div class="hint" style="padding:10px">${L === 'ar' ? 'اكتب حرفين على الأقل' : 'Type at least two characters'}</div>`; return; }
+  const rx = new RegExp(q.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'gi');
+  const out = [];
+  BKS.book.sections.forEach((s, i) => {
+    s.paras.forEach(par => {
+      if (out.length >= 80) return;
+      if (par.toLowerCase().indexOf(q.toLowerCase()) === -1) return;
+      const k = par.toLowerCase().indexOf(q.toLowerCase());
+      const from = Math.max(0, k - 60), to = Math.min(par.length, k + q.length + 90);
+      const snip = (from > 0 ? '…' : '') + par.slice(from, to).replace(rx, m => '<em>' + bkEsc(m) + '</em>') + (to < par.length ? '…' : '');
+      out.push(`<div class="bkres" onclick="bkPick(${i})"><b>${bkEsc(s.title || (L === 'ar' ? 'صفحة' : 'Page'))} · ${fmtNum(i + 1)}</b><span>${snip}</span></div>`);
+    });
+  });
+  box.innerHTML = out.length ? out.join('') : `<div class="hint" style="padding:10px">${L === 'ar' ? 'مفيش نتيجة في الكتاب ده' : 'No match in this book'}</div>`;
+}
+
+/* simple sheet */
+function bkSheet(title, html) {
+  let ov = document.getElementById('bksheet');
+  if (!ov) {
+    ov = document.createElement('div');
+    ov.id = 'bksheet';
+    ov.className = 'overlay';
+    ov.innerHTML = `<div class="sheet"><div class="sheet-head"><b id="bksh">${bkEsc(title)}</b><button class="tbtn" onclick="bkCloseSheet()">✕</button></div><div class="sheet-body" id="bksb"></div></div>`;
+    document.body.appendChild(ov);
+    ov.addEventListener('click', e => { if (e.target === ov) bkCloseSheet(); });
+  }
+  document.getElementById('bksh').textContent = title;
+  document.getElementById('bksb').innerHTML = html;
+  ov.classList.add('on');
+}
+function bkCloseSheet() { const ov = document.getElementById('bksheet'); if (ov) ov.classList.remove('on'); }
+
+/* ---- global search across every book ---- */
+async function bkSearchAll(q) {
+  const L = S.lang;
+  const cat = await bkLoadCat(); if (!cat || !q || q.length < 2) return;
+  const rx = new RegExp(q.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'gi');
+  const hits = [];
+  for (let i = 0; i < cat.books.length; i++) {
+    const meta = cat.books[i];
+    BKS.busy = (L === 'ar' ? 'ببحث في ' : 'Searching ') + (i + 1) + '/' + cat.books.length + ' — ' + meta.title;
+    if (document.getElementById('bkgres')) document.getElementById('bkgres').innerHTML = `<div class="hint">${bkEsc(BKS.busy)}</div>`;
+    let bk = await bkCacheGet(meta.id);
+    if (!bk) { try { bk = await bkLoadBook(meta.id); } catch (e) { continue; } }
+    bk.sections.forEach((s, pi) => {
+      s.paras.forEach(par => {
+        if (hits.length >= 120) return;
+        const k = par.toLowerCase().indexOf(q.toLowerCase());
+        if (k === -1) return;
+        const from = Math.max(0, k - 70), to = Math.min(par.length, k + q.length + 110);
+        hits.push({ id: meta.id, title: meta.title, page: pi, st: s.title, snip: (from > 0 ? '…' : '') + par.slice(from, to).replace(rx, m => '<em>' + bkEsc(m) + '</em>') + (to < par.length ? '…' : '') });
+      });
+    });
+  }
+  BKS.busy = '';
+  const box = document.getElementById('bkgres');
+  if (!box) return;
+  box.innerHTML = hits.length ? hits.map(h => `<div class="bkres" onclick="bkJump('${h.id}',${h.page})"><b>${bkEsc(h.title)} — ${bkEsc(h.st || '')} · ${bkNum(h.page + 1)}</b><span>${h.snip}</span></div>`).join('')
+    : `<div class="hint" style="padding:10px">${L === 'ar' ? 'مفيش نتيجة' : 'No results'}</div>`;
+}
+async function bkJump(id, page) {
+  bkCloseSheet();
+  if (BKS.id !== id) { BKS.id = null; BKS.page = page; location.hash = '#/book/' + id; return; }
+  bkGo(page);
+}
+function bkOpenSearchAll() {
+  const L = S.lang;
+  bkSheet(L === 'ar' ? 'بحث في كل الكتب' : 'Search every book',
+    `<div class="bkbar" style="margin:0 0 8px"><input id="bkgq" placeholder="${L === 'ar' ? 'كلمة في كل الكتب…' : 'word across all books…'}"><button class="chip on" onclick="bkSearchAll(document.getElementById('bkgq').value)">${L === 'ar' ? 'ابحث' : 'Search'}</button></div><div id="bkgres" class="bktoc"></div>`);
+  const i = document.getElementById('bkgq'); i.focus();
+  i.addEventListener('keydown', e => { if (e.key === 'Enter') bkSearchAll(i.value); });
+}
 
 document.documentElement.style.setProperty('--fs', S.fs);
 setLang(S.lang);
